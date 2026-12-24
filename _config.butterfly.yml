@@ -220,7 +220,7 @@ aside:
     category: true
   card_author:
     enable: true
-    description: 春风若有怜花意，可否许我再少年
+    description: 风会记得你走过的路
     button:
       enable: true
       icon: fab fa-github
@@ -229,7 +229,6 @@ aside:
   card_announcement:
     enable: false
     content: |
-      <center>为者常成，行者常至</center>
       <center> 📫︎：<b><font color="#a591e0">rk1413686404@gmail.com</font></b></a></center>
   card_recent_post:
     enable: false
