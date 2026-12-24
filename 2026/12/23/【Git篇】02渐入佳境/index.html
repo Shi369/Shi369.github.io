@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>【Git篇】02｜渐入佳境 | 水车生活Share</title><meta name="author" content="水车"><meta name="copyright" content="水车"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="前言这几天利用空闲的时间把《Pro Git》通读了一遍，给我最大的感受是这本书不适合新手阅读，比较难懂，但作为一本官方的参考书籍绝对可以放在第一位，所有的方法都讲的很仔细。 今天通过交互式的学习网站learn Git Branching来快速上手实践git的使用。 在实操过程中，我发现因为前期的基础不牢，且学习思路比较混乱，导致很多概念和命令不是很理解，所以我习惯性的在bilibili上找了几个视">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【Git篇】02｜渐入佳境">
+<meta property="og:url" content="https://www.watech.top/2026/12/23/%E3%80%90Git%E7%AF%87%E3%80%9102%E6%B8%90%E5%85%A5%E4%BD%B3%E5%A2%83/index.html">
+<meta property="og:site_name" content="水车生活Share">
+<meta property="og:description" content="前言这几天利用空闲的时间把《Pro Git》通读了一遍，给我最大的感受是这本书不适合新手阅读，比较难懂，但作为一本官方的参考书籍绝对可以放在第一位，所有的方法都讲的很仔细。 今天通过交互式的学习网站learn Git Branching来快速上手实践git的使用。 在实操过程中，我发现因为前期的基础不牢，且学习思路比较混乱，导致很多概念和命令不是很理解，所以我习惯性的在bilibili上找了几个视">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img.watech.top/blog/1223.png">
+<meta property="article:published_time" content="2026-12-23T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T12:00:00.000Z">
+<meta property="article:author" content="水车">
+<meta property="article:tag" content="Git">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img.watech.top/blog/1223.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://www.watech.top/2026/12/23/%E3%80%90Git%E7%AF%87%E3%80%9102%E6%B8%90%E5%85%A5%E4%BD%B3%E5%A2%83/index.html"><link rel="preconnect" href="https://cdn.jsdmirror.com"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdmirror.com/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '【Git篇】02｜渐入佳境',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-23 20:00:00'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="description" content="水车生活Share是一个个人成长技术博客，专注Hexo博客搭建、前端开发、后端技术学习与日常生活记录，持续分享实战经验与成长感悟，记录平凡且努力的生活。"><meta name="keywords" content="hexo,butterfly博客,前端开发,后端学习,个人博客,技术成长,生活分享"><link rel="stylesheet" href="/js/custom.css"><meta name="baidu-site-verification" content="codeva-AZrOe5bOGg" /><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182209511.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">27</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">9</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://img.watech.top/blog/1223.png')"><nav id="nav"><span id="blog-info"><a href="/" title="水车生活Share"><img class="site-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182243194.svg"/></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">【Git篇】02｜渐入佳境</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-23T12:00:00.000Z" title="发表于 2026-12-23 20:00:00">2026-12-23</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-23T12:00:00.000Z" title="更新于 2026-12-23 20:00:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%AD%A6%E4%B9%A0/">学习</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">6.7k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>22分钟</span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>这几天利用空闲的时间把《Pro Git》通读了一遍，给我最大的感受是这本书不适合新手阅读，比较难懂，但作为一本官方的参考书籍绝对可以放在第一位，所有的方法都讲的很仔细。</p>
+<p>今天通过交互式的学习网站<a target="_blank" rel="noopener" href="https://learngitbranching.js.org/?locale=zh_CN">learn Git Branching</a>来快速上手实践git的使用。</p>
+<p>在实操过程中，我发现因为前期的基础不牢，且学习思路比较混乱，导致很多概念和命令不是很理解，所以我习惯性的在bilibili上找了几个视频进行补学，耗时不长，每个视频平均都在几十分钟，推荐你跟着我逐一观看。<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?vd_source=b3e1df473dc6773981ff97dbc918cd95">【Git+Github核心概念大串讲，从零到一全攻略，详细实战教程】</a></p>
+<p><strong>课程笔记：</strong></p>
+<h3 id="Git-GitHub-核心概念大串讲｜学习笔记"><a href="#Git-GitHub-核心概念大串讲｜学习笔记" class="headerlink" title="Git + GitHub 核心概念大串讲｜学习笔记"></a>Git + GitHub 核心概念大串讲｜学习笔记</h3><blockquote>
+<p><strong>一句话总览</strong>：Git 在本地用 commit 快照和分支指针管理版本；GitHub 在云端托管 Git 仓库，用 fork、Pull Request、code review 把多人的改动汇合起来。理解这些概念，就能用自然语言和 commit ID 指挥 AI，而不必死背命令。</p>
+</blockquote>
+<p><strong>全片主线</strong>：Git &#x2F; GitHub 是什么 → 环境准备与初始化 → Commit → Branch &#x2F; HEAD &#x2F; Worktree → 四个分区与远端同步 → GitHub 仓库页 → 多人协作 → cherry-pick &#x2F; stash &#x2F; rebase。</p>
+<h4 id="1-Git-与-GitHub：先分清「工具」和「平台」"><a href="#1-Git-与-GitHub：先分清「工具」和「平台」" class="headerlink" title="1. Git 与 GitHub：先分清「工具」和「平台」"></a>1. Git 与 GitHub：先分清「工具」和「平台」</h4><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>是什么</th>
+<th>核心作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Git</strong></td>
+<td>开源、免费的版本控制<strong>工具</strong></td>
+<td>在本机记录提交、分支、回退等版本历史</td>
+</tr>
+<tr>
+<td><strong>GitHub</strong></td>
+<td>基于 Git 的代码托管与协作<strong>平台</strong></td>
+<td>存放远端仓库，并提供 Issue、Fork、PR 等协作功能</td>
+</tr>
+<tr>
+<td><strong>本地仓库</strong></td>
+<td>自己电脑上的仓库</td>
+<td>保存本地的提交历史与版本控制数据</td>
+</tr>
+<tr>
+<td><strong>远端仓库</strong></td>
+<td>服务器上的仓库</td>
+<td>备份、分享代码，让多人围绕同一个仓库协作</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>为什么需要版本控制</strong>：就像毕业论文会存「第一版、第二版、最终版、打死不改最终版」，我们需要能找回某个历史版本。项目有成千上万个文件、许多人同时修改时，纯靠手工复制文件夹已经不现实，Git 就是为解决这个问题而生的。</li>
+<li>一个文件夹被 Git 管理后，就是一个 <strong>Git 仓库</strong>，根目录会出现隐藏的 <code>.git</code> 目录，用来保存版本控制信息；删除 <code>.git</code> 就等于取消 Git 对这个文件夹的管理（不要随意删除）。</li>
+<li><strong>commit（提交）</strong> 是版本控制的基本单元：每次提交都记录当时所有文件状态的一张<strong>快照</strong>。提交多了，就形成一条可回溯的历史链路。</li>
+<li>本地仓库可以上传到远端服务器，成为<strong>远端仓库</strong>。除了 GitHub，同类服务还有 GitLab、Bitbucket、Gitee 等。</li>
+<li><strong>GitHub &#x3D; Git + Hub</strong>。<code>hub</code> 是「中心、汇聚」的意思：全球开发者把一个个 Git 仓库放到 GitHub，使它成为代码仓库的集合与协作平台。</li>
+<li>GitHub 仓库分为<strong>公开仓库</strong>和<strong>私有仓库</strong>。公开仓库可被搜索、浏览，很多人会把它当作开源项目来学习；使用时仍需遵守项目的开源许可证。私有仓库只有有权限的人能看到。Linux、Python、Nginx 等知名开源项目都托管在 GitHub 上。</li>
+</ul>
+<blockquote>
+<p><strong>记住</strong>：Git ≠ GitHub。没有 GitHub，Git 仍可在本地正常做版本控制；GitHub 只是使用 Git 的最流行托管平台之一。</p>
+</blockquote>
+<h4 id="2-开工准备：安装、初始化与-gitignore"><a href="#2-开工准备：安装、初始化与-gitignore" class="headerlink" title="2. 开工准备：安装、初始化与 .gitignore"></a>2. 开工准备：安装、初始化与 <code>.gitignore</code></h4><ul>
+<li><strong>准备清单</strong>：安装 Git、VS Code，准备至少一个 AI Agent（视频用 Codex 演示，也可用 Claude Code），并注册、登录 GitHub。</li>
+<li><strong>安装 Git</strong>：<ul>
+<li>Windows：从 Git 官网下载对应安装包并一路安装。</li>
+<li>macOS：在终端执行 <code>xcode-select --install</code> 安装命令行工具包（内含 Git）。</li>
+<li>用 <code>git --version</code> 验证安装成功。</li>
+</ul>
+</li>
+<li><strong>AI 首推流程（视频演示）</strong>：<ol>
+<li>新建一个空文件夹，在 Codex 中打开它。</li>
+<li>对 AI 说：「把这个文件夹初始化成 git 项目，并推送到 GitHub 上面。」</li>
+<li>在 GitHub 右上角点击 <strong>New</strong> 创建 repository（存储库），复制仓库地址给 AI。</li>
+<li>按提示在浏览器登录 GitHub 并授权，AI 就会完成初始化与首次推送。</li>
+</ol>
+</li>
+<li>**<code>git init</code>**：把一个文件夹初始化成 Git 仓库，是使用 Git 的第一步。在 VS Code 里对应 <strong>Source Control → Initialize Repository</strong>。初始化后文件夹中会出现 <code>.git</code>。</li>
+<li>**<code>.gitignore</code>**：声明哪些文件不该被 Git 管理，最好在初始化时就创建。<ul>
+<li>不要提交存放密钥的 <code>.env</code> 等文件，更不要上传到 GitHub。</li>
+<li>例如 Node.js 项目的 <code>node_modules/</code> 是第三方依赖，可随时 <code>npm install</code> 重装，通常写进 <code>.gitignore</code>；末尾的 <code>/</code> 表示这是目录。</li>
+<li>可以这样对 AI 说：「把这个目录进行 Git 初始化，注意把不需要的内容都排除掉。」AI 会顺便生成 <code>.gitignore</code>。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>安全提醒</strong>：如果密钥已经进入过提交历史，只删掉当前文件并不等于从历史中消失；应立即作废并更换密钥。</p>
+</blockquote>
+<h4 id="3-Commit：每次提交都是可回溯的快照"><a href="#3-Commit：每次提交都是可回溯的快照" class="headerlink" title="3. Commit：每次提交都是可回溯的快照"></a>3. Commit：每次提交都是可回溯的快照</h4><ul>
+<li>每次 <code>commit</code> 会记录仓库<strong>此时所有文件的状态快照</strong>；多次提交串成历史链路，就能找回任意历史版本、查看谁改了什么。</li>
+<li><strong>commit message</strong> 是提交摘要，要说清「这次提交做了什么」。</li>
+<li><strong>commit ID 是哈希值</strong>（commit hash），Git 自动计算，在仓库里唯一：<ul>
+<li>长 ID 和短 ID 指向同一次提交；短 ID 通常取长 ID 的前 7 位左右，方便展示和引用。</li>
+<li>和 AI 沟通时优先报 <strong>commit ID</strong>，比「删苹果那次提交」更精确。</li>
+</ul>
+</li>
+<li>VS Code 的 <strong>Source Control → Graph</strong> 能看到提交链路；点开某次提交能看它改了哪些文件，也可以右键某次提交选择 <strong>Checkout (Detached)</strong> 查看当时的代码。</li>
+<li><strong>AI 协作习惯</strong>：让 AI 每完成一个小功能就提交一次。若改动不符合预期，可以丢弃；若已经提交，则可以回退。小步提交能让历史清晰、出错也好恢复。</li>
+</ul>
+<p><strong>三种「后悔药」与一种比较工具</strong></p>
+<table>
+<thead>
+<tr>
+<th>你的需求</th>
+<th>视频中的操作 &#x2F; 命令</th>
+<th>结果与边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>放弃<strong>还没 commit</strong> 的修改【快捷】</td>
+<td>VS Code 的 <code>Discard Changes</code></td>
+<td>把文件恢复到上次提交的状态；未提交的修改会丢失</td>
+</tr>
+<tr>
+<td>把仓库直接退回某个历史提交，后面的提交都不要</td>
+<td>对 AI 说「把仓库还原到 <code>&lt;commit-id&gt;</code> 的状态，后面的提交都不要了」；底层通常是 <code>git reset --hard &lt;commit-id&gt;</code></td>
+<td>会移动分支并丢弃后续提交与未提交改动。<strong>仅适合个人分支或尚未共享的提交</strong>；若提交已推送，需要强制推送覆盖远端，可能弄丢别人的代码，多人协作分支禁用</td>
+</tr>
+<tr>
+<td>撤销某一次提交，但保留其他提交【快捷】</td>
+<td>对 AI 说「把 <code>&lt;commit-id&gt;</code> 的改动撤销，其他提交保持不变」；底层通常是 <code>git revert &lt;commit-id&gt;</code></td>
+<td>会生成一个新的<strong>反向提交</strong>抵消那次改动，历史仍保留。多人协作分支优先使用</td>
+</tr>
+<tr>
+<td>比较两次提交改了什么</td>
+<td>对 AI 说「比较 <code>&lt;commit-A&gt;</code> 和 <code>&lt;commit-B&gt;</code> 的区别」；底层通常是 <code>git diff &lt;commit-A&gt; &lt;commit-B&gt;</code></td>
+<td>只查看差异，不改动仓库</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>视频金句：<strong>「言者所以在意，得意而忘言」</strong>——理解 Git 操作的本意和原理，比死记命令更重要。</p>
+</blockquote>
+<h4 id="4-Branch、HEAD-与-Worktree：隔离并行开发"><a href="#4-Branch、HEAD-与-Worktree：隔离并行开发" class="headerlink" title="4. Branch、HEAD 与 Worktree：隔离并行开发"></a>4. Branch、HEAD 与 Worktree：隔离并行开发</h4><h5 id="4-1-Branch-分支：不同开发线"><a href="#4-1-Branch-分支：不同开发线" class="headerlink" title="4.1 Branch 分支：不同开发线"></a>4.1 Branch 分支：不同开发线</h5><ul>
+<li>分支就是仓库的不同<strong>开发线</strong>。默认分支通常叫 <code>main</code> 或 <code>master</code>，是主干分支（以仓库实际使用的名称为准）。</li>
+<li><strong>分支不是复制一份代码</strong>，而是指向某次提交的指针；新建分支后，在该分支上的新提交不会影响其他分支。切换回 <code>main</code> 时，看不到 <code>feature</code> 分支上的新修改。</li>
+<li>每个开发者或 Agent 都可以创建自己的分支，在分支上开发；完成后用 <strong>merge（合并）</strong> 把分支合回主干。</li>
+<li>可以在当前分支基础上建新分支，也可以<strong>基于任意一次历史提交创建分支</strong>。后者比直接 Checkout Detached 更安全：有分支管理，可以自由修改。</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">示例：在 main 上创建 feature 分支</span><br><span class="line">main:     A ── B</span><br><span class="line">                \</span><br><span class="line">feature:         C ── D</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>常用操作：在 VS Code 左下角切换&#x2F;创建分支（Create new Branch），或使用 <code>git switch -c feature</code>；合并时先切回目标分支（如 <code>main</code>），再执行 <code>git merge feature</code>。</li>
+<li>合并后的分支通常可以删除。Git 不允许删除当前所在的分支，所以要<strong>先切换到别的分支</strong>，再删 <code>feature</code>（<code>git branch -d feature</code>）。</li>
+</ul>
+<h5 id="4-2-HEAD：当前在哪儿"><a href="#4-2-HEAD：当前在哪儿" class="headerlink" title="4.2 HEAD：当前在哪儿"></a>4.2 HEAD：当前在哪儿</h5><ul>
+<li><strong>HEAD 表示「当前仓库处在哪个提交上」</strong>。在 <code>main</code> 分支时，HEAD 指向 <code>main</code> 的最新提交；切到 <code>feature</code> 就指向 <code>feature</code> 的最新提交。</li>
+<li><strong>分离头指针（detached HEAD）</strong>：右键某次历史提交并 <code>Checkout (Detached)</code> 后，HEAD 不再属于任何分支，而是直接指向某个提交。这个状态适合<strong>只看代码、准确的来说是运行代码，单独创建一个沙箱环境供测试开发迭代</strong>，不适合直接改代码，否则新提交可能没有分支引用，容易弄丢。</li>
+<li>要从历史版本继续改，应该基于该提交<strong>新建分支</strong>；查看完毕想回到最新状态，可切回 <code>main</code> &#x2F; <code>master</code>。</li>
+</ul>
+<h5 id="4-3-Worktree：同一仓库的多个工作目录"><a href="#4-3-Worktree：同一仓库的多个工作目录" class="headerlink" title="4.3 Worktree：同一仓库的多个工作目录"></a>4.3 Worktree：同一仓库的多个工作目录</h5><ul>
+<li><strong>Worktree（工作树）</strong> 允许同一个 Git 仓库同时拥有多个关联的工作目录。每个目录检出不同分支，可以在两个文件夹里并行开发，互不干扰；底层共享同一个仓库和历史，最后可以把改动合并回主干。</li>
+<li>视频演示：Codex 里右键项目选择「创建永久工作树」；Claude Code 可用 <code>claude --worktree &lt;分支名&gt;</code> 启动一个工作树环境。</li>
+<li>对应 Git 命令：<code>git worktree add &lt;目录&gt; -b &lt;新分支名&gt;</code>。多开几个终端&#x2F;窗口分别在不同 worktree 工作，就是让多个 Agent 并行开发的基础。</li>
+</ul>
+<h5 id="4-4-Merge-conflict：合并冲突"><a href="#4-4-Merge-conflict：合并冲突" class="headerlink" title="4.4 Merge conflict：合并冲突"></a>4.4 Merge conflict：合并冲突</h5><ul>
+<li>两个分支都修改了<strong>同一文件的同一处</strong>时，Git 无法自动判断应保留哪一边，这就是 <strong>merge conflict（合并冲突）</strong>。</li>
+<li>解决冲突需要人来决定：保留任意一方、保留另一方，或<strong>两边都保留</strong>（并指定顺序）。之后重新提交，合并才能完成。</li>
+<li>让 AI 合并时，可以明确说：「把两个分支合并进主干，<strong>遇到冲突就停下来</strong>，让我选择怎么处理。」视频中 AI 给出选项，选择「两个都保留，西瓜在前、草莓在后」后，冲突解决并合并成功。</li>
+</ul>
+<h4 id="5-四个分区：Git-命令的「地图」"><a href="#5-四个分区：Git-命令的「地图」" class="headerlink" title="5. 四个分区：Git 命令的「地图」"></a>5. 四个分区：Git 命令的「地图」</h4><p>Git 的大部分操作，本质都是在下面几个区域之间同步文件或提交：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[工作区] ── git add ──▶ [暂存区] ── git commit ──▶ [本地仓库] ── git push ──▶ [远端仓库]</span><br><span class="line">  working               staging / index            local repository            remote repository</span><br><span class="line">                                                                                     │</span><br><span class="line">[当前分支与工作区] ◀── git merge ◀── [本地仓库] ◀── git fetch ────────────────────────┘</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>工作区（working directory）</strong>：电脑磁盘上的项目文件夹，你直接编辑的文件在这里。</li>
+<li><strong>暂存区（staging area，也叫 index）</strong>：commit 之前的「检查点」。先 <code>git add</code> 把想要提交的改动放进去，再 <code>git commit</code> 提交暂存区的内容。</li>
+<li><strong>本地仓库（local repository）</strong>：<code>.git</code> 中保存的提交历史；<code>commit</code> 后改动就进入这里。</li>
+<li><strong>远端仓库（remote repository）</strong>：GitHub 等服务器上的仓库。只有 <code>push</code> 到远端的代码，别人才能看到。</li>
+</ul>
+<p><strong>对应命令</strong></p>
+<ul>
+<li><code>git clone &lt;url&gt;</code>：把远端仓库复制到本地，同时创建本地仓库和工作区。</li>
+<li><code>git add &lt;文件&gt;</code>：工作区 → 暂存区。</li>
+<li><code>git commit -m &quot;说明&quot;</code>：暂存区 → 本地仓库。</li>
+<li><code>git push</code>：本地仓库 → 远端仓库。</li>
+<li><code>git fetch</code>：把远端的新提交取回本地仓库；还没合并进当前分支，文件不会立刻变化。</li>
+<li><code>git merge</code>：把取回的提交合并进当前分支。</li>
+<li><code>git pull</code>：**等于 <code>git fetch</code> + <code>git merge</code>**，一步同步远端更新。</li>
+</ul>
+<blockquote>
+<p><strong>小细节</strong>：VS Code 点击一键 Commit 时，通常会帮你同时完成 <code>add</code> 和 <code>commit</code>，所以界面上不强调暂存区。如果想只提交部分文件，可以点文件旁的 <code>+</code> 选择 <strong>Stage Changes</strong> 加入暂存区，再提交暂存区中的内容。</p>
+</blockquote>
+<h4 id="6-远端仓库实战：clone、push、pull"><a href="#6-远端仓库实战：clone、push、pull" class="headerlink" title="6. 远端仓库实战：clone、push、pull"></a>6. 远端仓库实战：clone、push、pull</h4><p><strong>绑定本地仓库和远端仓库的两种方法</strong></p>
+<ol>
+<li><strong>先有远端，再 clone 到本地</strong>：在 GitHub 点击 New 创建仓库（可选择公开&#x2F;私有，是否添加 README、<code>.gitignore</code>、开源许可证），复制仓库地址，在 VS Code 中选择克隆并粘贴地址。克隆会同时得到本地仓库和工作区。</li>
+<li><strong>先有本地仓库，再推送到远端</strong>：先 <code>git init</code> 并完成一次 commit，再在 VS Code 点击 <strong>Publish</strong> &#x2F; <code>git push</code>。命令行可写为 <code>git remote add origin &lt;url&gt;</code> 和 <code>git push -u origin main</code>。</li>
+</ol>
+<p><strong>几个关键认知</strong></p>
+<ul>
+<li><code>origin</code> 是远端仓库的默认名字。**<code>origin/main</code> 是远端跟踪分支**，<code>main</code> 是本地分支。</li>
+<li>本地比远端多了提交，界面会出现<strong>向上箭头</strong>（提示推送）；远端有本地没有的提交，会出现<strong>向下箭头</strong>（提示拉取）。两边一致时就是同步状态。</li>
+<li>也可以直接在 GitHub 网页上新建或修改文件并提交，这会在远端产生一个新提交；本地必须 <code>pull</code> 才能看到。</li>
+<li><strong>推送权限</strong>：只有仓库拥有者或被添加为协作者的人才能直接 <code>push</code>；不能往别人的仓库里直接 <code>push</code>。想向别人的开源项目贡献代码，就要用下一节的 Fork + Pull Request。</li>
+<li><strong>发起 Pull Request 前，先把上游主干的最新改动同步到自己的 feature 分支并解决冲突，再推送、再创建 PR</strong>。</li>
+</ul>
+<h4 id="7-读懂-GitHub-仓库页"><a href="#7-读懂-GitHub-仓库页" class="headerlink" title="7. 读懂 GitHub 仓库页"></a>7. 读懂 GitHub 仓库页</h4><p>仓库地址的规则是：<code>github.com/&lt;用户名&gt;/&lt;仓库名&gt;</code>。</p>
+<table>
+<thead>
+<tr>
+<th>页面元素</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Code &#x2F; 代码库</strong></td>
+<td>查看项目源代码；每个文件后显示最近一次 commit message 和更新日期；右上角 Code → Download ZIP 可打包下载，也可复制地址 clone；长时间不更新的项目可能已无人维护</td>
+</tr>
+<tr>
+<td><strong>README</strong></td>
+<td>项目说明，GitHub 会自动读取并显示在仓库首页；通常介绍项目做什么、解决什么问题、如何安装运行</td>
+</tr>
+<tr>
+<td><strong>Releases &#x2F; Assets</strong></td>
+<td>发布版本、版本号、更新内容和作者打包好的可执行文件&#x2F;附件</td>
+</tr>
+<tr>
+<td><strong>About</strong></td>
+<td>项目简介、主题标签、Star 数、开源许可证等</td>
+</tr>
+<tr>
+<td><strong>Star</strong></td>
+<td>类似「点赞 + 收藏」，反映项目热度</td>
+</tr>
+<tr>
+<td><strong>Fork</strong></td>
+<td>把项目复刻一份到自己名下，可以自行学习、DIY，再通过 PR 贡献回去</td>
+</tr>
+<tr>
+<td><strong>Issues</strong></td>
+<td>与作者讨论 bug 或新功能；<strong>Open</strong> 是未解决&#x2F;讨论中，<strong>Closed</strong> 是已解决&#x2F;已结束；提问前先搜一搜</td>
+</tr>
+<tr>
+<td><strong>搜索</strong></td>
+<td>GitHub 全局搜索项目的入口</td>
+</tr>
+</tbody></table>
+<p><strong>好用的 GitHub 快捷键</strong></p>
+<table>
+<thead>
+<tr>
+<th>按键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td>打开 GitHub 搜索</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>按文件名快速查找仓库里的文件</td>
+</tr>
+<tr>
+<td><code>l</code></td>
+<td>跳到文件的指定行</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>打开快捷键速查表</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>打开网页版 VS Code（github.dev）</td>
+</tr>
+<tr>
+<td><code>g</code> 然后 <code>i</code> &#x2F; <code>c</code></td>
+<td>快速进入 Issues &#x2F; Code 页面</td>
+</tr>
+</tbody></table>
+<p><strong>文件页的两个实用功能</strong></p>
+<ul>
+<li><strong>git blame</strong>：查看每一行代码最后是谁、在哪次提交中改的。</li>
+<li><strong>Permalink &#x2F; Copy permalink</strong>：复制文件的永久链接，分享给其他人。</li>
+</ul>
+<p><strong>云端开发</strong></p>
+<ul>
+<li><strong>github.dev</strong>（按 <code>.</code> 进入）适合像 VS Code 一样轻量查看、搜索和简单编辑。</li>
+<li><strong>GitHub Codespaces</strong> 可以申请云端运行环境，在浏览器里运行、调试和修改代码（视频申请了 2 核 8 GB 的环境并运行了 Python 程序）。</li>
+</ul>
+<h4 id="8-多人协作：Fork-→-Pull-Request-→-Code-Review-→-Merge"><a href="#8-多人协作：Fork-→-Pull-Request-→-Code-Review-→-Merge" class="headerlink" title="8. 多人协作：Fork → Pull Request → Code Review → Merge"></a>8. 多人协作：Fork → Pull Request → Code Review → Merge</h4><p><strong>向别人的开源项目贡献代码</strong></p>
+<ol>
+<li><strong>Fork</strong>：在目标开源项目右上角点击 Fork → Create fork，把它复制到自己名下。自己没有原仓库的推送权限，所以不能直接改母项目。</li>
+<li><strong>Clone</strong>：复制 <strong>自己 Fork 出来的仓库</strong>地址，克隆到本地。</li>
+<li><strong>新建 feature 分支</strong>：动手修改前先建分支，不要直接在 <code>main</code> 上改。这样之后从上游同步代码时不容易冲突。</li>
+<li><strong>提交并 push</strong>：在 feature 分支上修改、commit，再 push 到自己的 Fork。</li>
+<li><strong>同步上游并解决冲突</strong>：如果母项目（上游）也在你修改期间更新了，要先在 feature 分支里把上游 <code>main</code> 的最新改动合并进来，并在本地解决冲突。</li>
+<li><strong>创建 Pull Request（PR）</strong>：到自己的 Fork 页面点 <strong>Pull requests → New pull request</strong>，特别注意方向是：<strong>自己的 feature 分支 → 原仓库的 <code>main</code> 分支</strong>。填写标题和说明后创建。</li>
+<li><strong>Code Review</strong>：原仓库维护者在 <strong>Files changed</strong> 里查看 diff，可以留言要求修改，也可以直接 <strong>Merge</strong> 同意合并。</li>
+<li><strong>合并完成</strong>：代码进入上游主干，贡献者会出现在仓库的 Contributors 里。</li>
+</ol>
+<blockquote>
+<p><strong>Pull Request</strong> 直译是「拉取请求」，更好懂的翻译是「<strong>合并请求</strong>」：它是一个「把我的分支改动合并进另一个分支」的提案。GitLab 中对应的叫 <strong>Merge Request（MR）</strong>。</p>
+</blockquote>
+<p><strong>如果是同一个团队、已经被加为协作者</strong></p>
+<ul>
+<li>管理员在仓库 <strong>Settings → Collaborators → Add people</strong> 搜索并添加对方；对方在收件箱确认邀请后，就有了直接向该仓库 push 的权限。</li>
+<li>此时可以<strong>省掉 Fork</strong>：直接建 feature 分支 → 修改 → commit → push → 按同样流程创建 PR → 管理员审核 → 合并。</li>
+<li>无论是否 Fork，都建议走「分支 + PR + Code Review」，不要直接往主干推送。</li>
+</ul>
+<p><strong>Fork 与 Clone 的区别</strong></p>
+<ul>
+<li><strong>Fork</strong> 是 GitHub 服务器上的复制：把别人的仓库复制到自己账号名下。</li>
+<li><strong>Clone</strong> 是下载到本机：把某个 GitHub 仓库（自己的 Fork 或原仓库）复制到本地磁盘。</li>
+</ul>
+<p><strong>命令行对照（以 main 为默认分支为例）</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> &lt;你的 fork 地址&gt;</span><br><span class="line">git switch -c feature</span><br><span class="line">git push -u origin feature               <span class="comment"># 修改并 commit 之后</span></span><br><span class="line">git remote add upstream &lt;上游项目地址&gt;   <span class="comment"># 只需配置一次</span></span><br><span class="line">git fetch upstream</span><br><span class="line">git merge upstream/main                  <span class="comment"># 在 feature 分支上同步上游</span></span><br><span class="line">git push</span><br></pre></td></tr></table></figure>
+
+<p>然后在 GitHub 创建 PR，方向是 feature → upstream&#x2F;main。</p>
+<h4 id="9-进阶操作：cherry-pick、stash、rebase"><a href="#9-进阶操作：cherry-pick、stash、rebase" class="headerlink" title="9. 进阶操作：cherry-pick、stash、rebase"></a>9. 进阶操作：cherry-pick、stash、rebase</h4><h5 id="9-1-cherry-pick：只挑某几次提交"><a href="#9-1-cherry-pick：只挑某几次提交" class="headerlink" title="9.1 cherry-pick：只挑某几次提交"></a>9.1 cherry-pick：只挑某几次提交</h5><ul>
+<li>场景：<code>feature</code> 分支上有三次提交（蔬菜清单、肉类清单、主食清单），只想把「蔬菜」和「主食」这两次提交拿到 <code>main</code>，不要「肉类」。</li>
+<li>做法：复制需要的 commit ID 交给 AI，说「把这两次提交 cherry-pick 进主干」；底层命令是 <code>git cherry-pick &lt;id1&gt; &lt;id2&gt;</code>。</li>
+<li>结果：目标分支只增加被选中的提交内容，其他提交不受影响。cherry-pick 会在目标分支生成<strong>新的提交 ID</strong>。</li>
+</ul>
+<h5 id="9-2-stash：临时把未完成的改动存起来"><a href="#9-2-stash：临时把未完成的改动存起来" class="headerlink" title="9.2 stash：临时把未完成的改动存起来"></a>9.2 stash：临时把未完成的改动存起来</h5><ul>
+<li>场景：在 feature 分支改到一半，临时要切回 <code>main</code> 处理急事，又不想把半成品一起带过去。</li>
+<li><code>git stash</code> 会把<strong>没写完、尚未提交</strong>的改动临时存起来；切回 feature 后再 <strong>Pop</strong> 出来继续写。</li>
+<li>两种处理方式：直接提交半成品，或者使用 stash。stash 适合临时放一放。</li>
+<li>命令：<code>git stash push -m &quot;说明&quot;</code> → 切换分支处理其他事 → 切回后 <code>git stash pop</code>。VS Code 中可通过 <code>…</code> 菜单的 Stash &#x2F; Pop Stash 操作。</li>
+<li><strong>stash 不是暂存区（staging area）</strong>：暂存区是为这次提交挑选内容，stash 是把整个未提交改动临时收纳到另一个地方。</li>
+<li><strong>相当于vscode的存储，在分支里面更改后（未提交，放进暂存区），切换分支，主分支里面看不到任何改动。当切换进入分支，手动弹出存储即可恢复之前的进度。</strong></li>
+</ul>
+<h5 id="9-3-rebase：更换分支的「地基」"><a href="#9-3-rebase：更换分支的「地基」" class="headerlink" title="9.3 rebase：更换分支的「地基」"></a>9.3 rebase：更换分支的「地基」</h5><p>场景：feature 分支只有一次提交 <code>C2</code>，main 分支后来多了 <code>C3、C4、C5</code>。在 feature 分支上执行 <code>git rebase main</code>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">执行前：</span><br><span class="line">main:    A ── B ── C3 ── C4 ── C5</span><br><span class="line">                  \</span><br><span class="line">feature:           C2</span><br><span class="line"></span><br><span class="line">执行后：</span><br><span class="line">main:    A ── B ── C3 ── C4 ── C5</span><br><span class="line">                                  \</span><br><span class="line">feature:                           C2&#x27;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>rebase 会把自己的提交<strong>重新应用到目标分支的最新提交之后</strong>。<code>C2</code> 变成了 <code>C2&#39;</code>（内容相同，但提交 ID 变了）。</li>
+<li>从结果看，像是「把 main 的更新整合进了 feature」；从分支角度看，是把 feature 的根基改到了 main 上，所以叫「变基」。</li>
+<li><strong>优点</strong>：不会产生 <code>Merge branch ...</code> 这样的 merge commit，历史更干净、线性。</li>
+<li><strong>代价</strong>：历史被改写。若分支已经推送到远端，需要强制推送（如 <code>git push --force</code>）；视频明确提醒：<strong>强制推送只适合只有自己使用的分支，多人共享分支绝对不能强推，否则可能覆盖别人的代码</strong>。更稳妥的写法是 <code>git push --force-with-lease</code>，但仍需确认远端没有别人的新提交。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>merge</th>
+<th>rebase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>做法</td>
+<td>合并两条历史</td>
+<td>把当前分支的提交重放到新基底上</td>
+</tr>
+<tr>
+<td>历史形态</td>
+<td>保留分叉，通常产生 merge commit（可快进时例外）</td>
+<td>线性，不产生 merge commit</td>
+</tr>
+<tr>
+<td>提交 ID</td>
+<td>原有提交保持不变</td>
+<td>被重放的提交会生成新 ID</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>共享分支、需要保留合并记录</td>
+<td>个人&#x2F;未共享分支整理历史；共享分支不要强推</td>
+</tr>
+</tbody></table>
+<h4 id="10-自然语言-→-Git-动作速查"><a href="#10-自然语言-→-Git-动作速查" class="headerlink" title="10. 自然语言 → Git 动作速查"></a>10. 自然语言 → Git 动作速查</h4><blockquote>
+<p>下表把视频里「让 AI 做事」的说法和底层命令放在一起，方便复习。视频主要用 VS Code 按钮和 AI Agent 演示，不需要真的背命令。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>可以直接对 AI 说</th>
+<th>底层通常用到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始化仓库</td>
+<td>「把这个目录初始化成 Git 仓库，并排除 <code>.env</code>、<code>node_modules/</code> 等不需要的内容」</td>
+<td><code>git init</code>、<code>.gitignore</code></td>
+</tr>
+<tr>
+<td>查看当前状态</td>
+<td>「看一下现在哪些文件有改动、在哪个分支」</td>
+<td><code>git status</code></td>
+</tr>
+<tr>
+<td>提交改动</td>
+<td>「把这些改动提交，commit message 说明做了什么」</td>
+<td><code>git add</code>、<code>git commit -m</code></td>
+</tr>
+<tr>
+<td>查看历史</td>
+<td>「看一下提交历史，谁在什么时候改了什么」</td>
+<td><code>git log --oneline --graph</code></td>
+</tr>
+<tr>
+<td>比较两次提交</td>
+<td>「比较 <code>&lt;A&gt;</code> 和 <code>&lt;B&gt;</code> 两次提交的差异」</td>
+<td><code>git diff &lt;A&gt; &lt;B&gt;</code></td>
+</tr>
+<tr>
+<td>回到某个历史提交并丢弃后面的提交</td>
+<td>「把仓库还原到 <code>&lt;commit-id&gt;</code> 的状态，后面的提交都不要了」</td>
+<td><code>git reset --hard &lt;commit-id&gt;</code> ⚠️</td>
+</tr>
+<tr>
+<td>撤销某次提交但保留其余历史</td>
+<td>「把 <code>&lt;commit-id&gt;</code> 的改动撤销，其他提交不变」</td>
+<td><code>git revert &lt;commit-id&gt;</code></td>
+</tr>
+<tr>
+<td>新建 &#x2F; 切换分支</td>
+<td>「基于 main 创建并切换到 feature 分支」</td>
+<td><code>git switch -c feature</code></td>
+</tr>
+<tr>
+<td>合并分支</td>
+<td>「把 feature 合并进 main，遇到冲突停下来让我选」</td>
+<td><code>git merge feature</code></td>
+</tr>
+<tr>
+<td>从某次历史提交继续开发</td>
+<td>「基于 <code>&lt;commit-id&gt;</code> 创建一个新分支」</td>
+<td><code>git switch -c feature &lt;commit-id&gt;</code></td>
+</tr>
+<tr>
+<td>在独立目录并行开发</td>
+<td>「给 feature 创建一个工作树，不要影响当前目录」</td>
+<td><code>git worktree add &lt;目录&gt; -b &lt;分支&gt;</code></td>
+</tr>
+<tr>
+<td>克隆仓库</td>
+<td>「把这个 GitHub 仓库克隆到本地」</td>
+<td><code>git clone &lt;url&gt;</code></td>
+</tr>
+<tr>
+<td>同步远端</td>
+<td>「把远端最新改动拉下来并合并到当前分支」</td>
+<td><code>git pull</code>（<code>fetch</code> + <code>merge</code>）</td>
+</tr>
+<tr>
+<td>推送本地提交</td>
+<td>「把我的提交推到远端分支」</td>
+<td><code>git push</code></td>
+</tr>
+<tr>
+<td>只挑几次提交</td>
+<td>「把这两个 commit cherry-pick 进 main」</td>
+<td><code>git cherry-pick &lt;id1&gt; &lt;id2&gt;</code></td>
+</tr>
+<tr>
+<td>临时保存未完成改动</td>
+<td>「先 stash 起来，切回 main 处理别的事，再切回来 pop」</td>
+<td><code>git stash push -m &quot;...&quot;</code>、<code>git stash pop</code></td>
+</tr>
+<tr>
+<td>把 main 的最新改动变基到 feature 上</td>
+<td>「把 feature rebase 到 main 上」</td>
+<td><code>git rebase main</code></td>
+</tr>
+<tr>
+<td>将 repo 更新到上游</td>
+<td>「把上游 main 的最新改动同步进当前 feature 分支」</td>
+<td><code>git fetch upstream</code>、<code>git merge upstream/main</code></td>
+</tr>
+</tbody></table>
+<h4 id="11-最后记住这-5-条"><a href="#11-最后记住这-5-条" class="headerlink" title="11. 最后记住这 5 条"></a>11. 最后记住这 5 条</h4><ol>
+<li><strong>Git 管本地版本，GitHub 做远端托管与协作</strong>；Git 不等于 GitHub。</li>
+<li><strong>小步 commit，写清 message，交流时报 commit ID</strong>；commit 是可回溯的快照。</li>
+<li><strong>在 feature 分支上干活</strong>：分支只是指针，不是复制代码；HEAD 分离时只读，想改就从历史提交建分支。</li>
+<li><strong>共享分支安全优先</strong>：还没提交的改动用 discard；多人共用的历史用 revert；<code>reset --hard</code> 和强制推送只留给个人分支。</li>
+<li><strong>贡献开源的标准路径</strong>：Fork → 建分支 → 提交 → 同步上游 → PR → Code Review → Merge；有写权限的协作者可跳过 Fork，但流程仍应保留。</li>
+</ol>
+<p><strong>自测</strong></p>
+<ol>
+<li>Git 和 GitHub 有什么区别？→ Git 是版本控制工具，GitHub 是托管 Git 仓库的协作平台。</li>
+<li>新建分支会复制全部文件吗？→ 不会，分支只是指向提交的指针。</li>
+<li><code>git fetch</code> 后为什么看不到新文件？→ 它只把远端提交取回本地仓库，还要 <code>merge</code>（或直接 <code>pull</code>）。</li>
+<li><code>reset --hard</code> 和 <code>revert</code> 怎么选？→ 个人&#x2F;未共享分支要回退历史可用 reset；共享分支要撤销某次提交应优先用 revert。</li>
+<li>merge 和 rebase 的区别？→ merge 合并两条历史，保留分叉；rebase 把提交重放到新基底，历史更线性，但会改写提交 ID。</li>
+<li>暂存区和 stash 是一回事吗？→ 不是。暂存区为本次提交挑选内容；stash 临时保存未提交改动。</li>
+<li>Fork 和 clone 有什么区别？→ Fork 是 GitHub 上的复制，clone 是把仓库下载到本地。</li>
+<li>Pull Request 的合并方向是什么？→ 通常是自己 Fork 的 feature 分支 → 上游的 main 分支。</li>
+</ol>
+<p><strong>附：原视频章节时间轴</strong></p>
+<table>
+<thead>
+<tr>
+<th>起始时间</th>
+<th>章节</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00:00</td>
+<td>引言</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=0">观看</a></td>
+</tr>
+<tr>
+<td>00:50</td>
+<td>Git 与 GitHub 是什么</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=50">观看</a></td>
+</tr>
+<tr>
+<td>03:57</td>
+<td>实战准备</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=237">观看</a></td>
+</tr>
+<tr>
+<td>08:29</td>
+<td>Commit 提交</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=509">观看</a></td>
+</tr>
+<tr>
+<td>14:18</td>
+<td>Branch 分支</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=858">观看</a></td>
+</tr>
+<tr>
+<td>17:50</td>
+<td>WorkTree</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=1070">观看</a></td>
+</tr>
+<tr>
+<td>20:52</td>
+<td>Git 分区</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=1252">观看</a></td>
+</tr>
+<tr>
+<td>23:26</td>
+<td>远端仓库实战</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=1406">观看</a></td>
+</tr>
+<tr>
+<td>27:33</td>
+<td>GitHub 入门</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=1653">观看</a></td>
+</tr>
+<tr>
+<td>32:29</td>
+<td>GitHub 多人协作</td>
+<td><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ySLc6QEcB?t=1949">观看</a></td>
+</tr>
+</tbody></table>
+<hr>
+<p>第一遍看完，令我醍醐灌顶。单单只用git来进行版本控制的时代已经结束了，以前很多命令不好记，查询资料需要较多的时间，而现在借助AI可以很快的实现效果，只需要了解git的用法即可，作者推荐的vscode配合内置的copilot，我觉得是一种极其易于上手且高效的使用方法，git版本控制的功能在任何新人、老人之间已经没有了区别，新手只需要输入大白话的指令即可通过AI帮助实现历史版本回退，合并分支、签出分支等复杂操作，这真是太棒了！</p>
+<p>第一次学习给我带来很大的收获，上面的内容强烈建议大家多次回顾与复习加深记忆，如果你的记忆不是很好，你可以收藏文章，随时随地返回该页面查看！</p>
+<blockquote>
+<p><strong>未完待续……</strong></p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.watech.top">水车</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.watech.top/2026/12/23/%E3%80%90Git%E7%AF%87%E3%80%9102%E6%B8%90%E5%85%A5%E4%BD%B3%E5%A2%83/">https://www.watech.top/2026/12/23/%E3%80%90Git%E7%AF%87%E3%80%9102%E6%B8%90%E5%85%A5%E4%BD%B3%E5%A2%83/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://www.watech.top" target="_blank">水车生活Share</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Git/">Git</a></div><div class="post_share"><div class="social-share" data-image="https://img.watech.top/blog/1223.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdmirror.com/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/12/22/%E3%80%90Git%E7%AF%87%E3%80%9101%E5%88%9D%E9%9C%B2%E9%94%8B%E8%8A%92/" title="【Git篇】01｜初露锋芒"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/1222.png" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">【Git篇】01｜初露锋芒</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/12/22/%E3%80%90Git%E7%AF%87%E3%80%9101%E5%88%9D%E9%9C%B2%E9%94%8B%E8%8A%92/" title="【Git篇】01｜初露锋芒"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/1222.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-22</div><div class="title">【Git篇】01｜初露锋芒</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182209511.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">水车</div><div class="author-info__description">风会记得你走过的路</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">27</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">9</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Shi369"><i class="fab fa-github"></i><span>Github 主页</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Git-GitHub-%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E5%A4%A7%E4%B8%B2%E8%AE%B2%EF%BD%9C%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0"><span class="toc-number">1.0.1.</span> <span class="toc-text">Git + GitHub 核心概念大串讲｜学习笔记</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-Git-%E4%B8%8E-GitHub%EF%BC%9A%E5%85%88%E5%88%86%E6%B8%85%E3%80%8C%E5%B7%A5%E5%85%B7%E3%80%8D%E5%92%8C%E3%80%8C%E5%B9%B3%E5%8F%B0%E3%80%8D"><span class="toc-number">1.0.1.1.</span> <span class="toc-text">1. Git 与 GitHub：先分清「工具」和「平台」</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E5%BC%80%E5%B7%A5%E5%87%86%E5%A4%87%EF%BC%9A%E5%AE%89%E8%A3%85%E3%80%81%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E-gitignore"><span class="toc-number">1.0.1.2.</span> <span class="toc-text">2. 开工准备：安装、初始化与 .gitignore</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-Commit%EF%BC%9A%E6%AF%8F%E6%AC%A1%E6%8F%90%E4%BA%A4%E9%83%BD%E6%98%AF%E5%8F%AF%E5%9B%9E%E6%BA%AF%E7%9A%84%E5%BF%AB%E7%85%A7"><span class="toc-number">1.0.1.3.</span> <span class="toc-text">3. Commit：每次提交都是可回溯的快照</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-Branch%E3%80%81HEAD-%E4%B8%8E-Worktree%EF%BC%9A%E9%9A%94%E7%A6%BB%E5%B9%B6%E8%A1%8C%E5%BC%80%E5%8F%91"><span class="toc-number">1.0.1.4.</span> <span class="toc-text">4. Branch、HEAD 与 Worktree：隔离并行开发</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#4-1-Branch-%E5%88%86%E6%94%AF%EF%BC%9A%E4%B8%8D%E5%90%8C%E5%BC%80%E5%8F%91%E7%BA%BF"><span class="toc-number">1.0.1.4.1.</span> <span class="toc-text">4.1 Branch 分支：不同开发线</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#4-2-HEAD%EF%BC%9A%E5%BD%93%E5%89%8D%E5%9C%A8%E5%93%AA%E5%84%BF"><span class="toc-number">1.0.1.4.2.</span> <span class="toc-text">4.2 HEAD：当前在哪儿</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#4-3-Worktree%EF%BC%9A%E5%90%8C%E4%B8%80%E4%BB%93%E5%BA%93%E7%9A%84%E5%A4%9A%E4%B8%AA%E5%B7%A5%E4%BD%9C%E7%9B%AE%E5%BD%95"><span class="toc-number">1.0.1.4.3.</span> <span class="toc-text">4.3 Worktree：同一仓库的多个工作目录</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#4-4-Merge-conflict%EF%BC%9A%E5%90%88%E5%B9%B6%E5%86%B2%E7%AA%81"><span class="toc-number">1.0.1.4.4.</span> <span class="toc-text">4.4 Merge conflict：合并冲突</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E5%9B%9B%E4%B8%AA%E5%88%86%E5%8C%BA%EF%BC%9AGit-%E5%91%BD%E4%BB%A4%E7%9A%84%E3%80%8C%E5%9C%B0%E5%9B%BE%E3%80%8D"><span class="toc-number">1.0.1.5.</span> <span class="toc-text">5. 四个分区：Git 命令的「地图」</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-%E8%BF%9C%E7%AB%AF%E4%BB%93%E5%BA%93%E5%AE%9E%E6%88%98%EF%BC%9Aclone%E3%80%81push%E3%80%81pull"><span class="toc-number">1.0.1.6.</span> <span class="toc-text">6. 远端仓库实战：clone、push、pull</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#7-%E8%AF%BB%E6%87%82-GitHub-%E4%BB%93%E5%BA%93%E9%A1%B5"><span class="toc-number">1.0.1.7.</span> <span class="toc-text">7. 读懂 GitHub 仓库页</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-%E5%A4%9A%E4%BA%BA%E5%8D%8F%E4%BD%9C%EF%BC%9AFork-%E2%86%92-Pull-Request-%E2%86%92-Code-Review-%E2%86%92-Merge"><span class="toc-number">1.0.1.8.</span> <span class="toc-text">8. 多人协作：Fork → Pull Request → Code Review → Merge</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-%E8%BF%9B%E9%98%B6%E6%93%8D%E4%BD%9C%EF%BC%9Acherry-pick%E3%80%81stash%E3%80%81rebase"><span class="toc-number">1.0.1.9.</span> <span class="toc-text">9. 进阶操作：cherry-pick、stash、rebase</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#9-1-cherry-pick%EF%BC%9A%E5%8F%AA%E6%8C%91%E6%9F%90%E5%87%A0%E6%AC%A1%E6%8F%90%E4%BA%A4"><span class="toc-number">1.0.1.9.1.</span> <span class="toc-text">9.1 cherry-pick：只挑某几次提交</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#9-2-stash%EF%BC%9A%E4%B8%B4%E6%97%B6%E6%8A%8A%E6%9C%AA%E5%AE%8C%E6%88%90%E7%9A%84%E6%94%B9%E5%8A%A8%E5%AD%98%E8%B5%B7%E6%9D%A5"><span class="toc-number">1.0.1.9.2.</span> <span class="toc-text">9.2 stash：临时把未完成的改动存起来</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#9-3-rebase%EF%BC%9A%E6%9B%B4%E6%8D%A2%E5%88%86%E6%94%AF%E7%9A%84%E3%80%8C%E5%9C%B0%E5%9F%BA%E3%80%8D"><span class="toc-number">1.0.1.9.3.</span> <span class="toc-text">9.3 rebase：更换分支的「地基」</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80-%E2%86%92-Git-%E5%8A%A8%E4%BD%9C%E9%80%9F%E6%9F%A5"><span class="toc-number">1.0.1.10.</span> <span class="toc-text">10. 自然语言 → Git 动作速查</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-%E6%9C%80%E5%90%8E%E8%AE%B0%E4%BD%8F%E8%BF%99-5-%E6%9D%A1"><span class="toc-number">1.0.1.11.</span> <span class="toc-text">11. 最后记住这 5 条</span></a></li></ol></li></ol></li></ol></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url('https://img.watech.top/blog/202402182242382.png')"><div id="footer-wrap"><div class="footer_custom_text"><a target="_blank" href="https://hexo.io/"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182251635.svg" title="博客框架为Hexo"></a>&nbsp;<a target="_blank" href="https://butterfly.js.org/"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182251636.svg" title="主题采用butterfly"></a>&nbsp;<a target="_blank" href="https://www.jsdelivr.com/"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402191336666.svg" title="本站使用JsDelivr为静态资源提供CDN加速"></a>&nbsp;<a target="_blank" href="https://vercel.com/"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182251638.svg" title="本站采用双线部署，默认线路托管于Vercel"></a>&nbsp;<a target="_blank" href="https://vercel.com/"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182251640.svg" title="本站采用双线部署，联通线路托管于Coding"></a>&nbsp;<a target="_blank" href="https://github.com/"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182251641.svg" title="本站项目由Gtihub托管"></a>&nbsp;<a target="_blank" href="https://beian.miit.gov.cn/"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://img.watech.top/blog/202402182251642.svg" title="【水车生活share】备案信息：豫ICP备2024041163号"></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="/js/tw_cn.js?v=4.13.0"></script><script src="https://cdn.jsdmirror.com/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdmirror.com/npm/vanilla-lazyload@17.8.8/dist/lazyload.iife.min.js"></script><div class="js-pjax"></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>
