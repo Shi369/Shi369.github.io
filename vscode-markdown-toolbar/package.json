@@ -1,0 +1,125 @@
+{
+  "name": "markdown-writing-toolbar",
+  "displayName": "Markdown Writing Toolbar",
+  "description": "Quick formatting actions for Markdown editors.",
+  "version": "0.1.0",
+  "publisher": "shi369",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownWritingToolbar.bold",
+        "title": "加粗",
+        "icon": "$(bold)"
+      },
+      {
+        "command": "markdownWritingToolbar.italic",
+        "title": "斜体",
+        "icon": "$(italic)"
+      },
+      {
+        "command": "markdownWritingToolbar.strikethrough",
+        "title": "删除线",
+        "icon": "$(remove)"
+      },
+      {
+        "command": "markdownWritingToolbar.inlineCode",
+        "title": "行内代码",
+        "icon": "$(code)"
+      },
+      {
+        "command": "markdownWritingToolbar.link",
+        "title": "插入链接",
+        "icon": "$(link)"
+      },
+      {
+        "command": "markdownWritingToolbar.image",
+        "title": "插入图片",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "markdownWritingToolbar.heading",
+        "title": "二级标题",
+        "icon": "$(symbol-keyword)"
+      },
+      {
+        "command": "markdownWritingToolbar.bulletList",
+        "title": "无序列表",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "markdownWritingToolbar.quote",
+        "title": "引用",
+        "icon": "$(quote)"
+      },
+      {
+        "command": "markdownWritingToolbar.codeBlock",
+        "title": "代码块",
+        "icon": "$(file-code)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownWritingToolbar.bold",
+          "when": "editorLangId == markdown",
+          "group": "navigation@1"
+        },
+        {
+          "command": "markdownWritingToolbar.italic",
+          "when": "editorLangId == markdown",
+          "group": "navigation@2"
+        },
+        {
+          "command": "markdownWritingToolbar.strikethrough",
+          "when": "editorLangId == markdown",
+          "group": "navigation@3"
+        },
+        {
+          "command": "markdownWritingToolbar.inlineCode",
+          "when": "editorLangId == markdown",
+          "group": "navigation@4"
+        },
+        {
+          "command": "markdownWritingToolbar.link",
+          "when": "editorLangId == markdown",
+          "group": "navigation@5"
+        },
+        {
+          "command": "markdownWritingToolbar.image",
+          "when": "editorLangId == markdown",
+          "group": "navigation@6"
+        },
+        {
+          "command": "markdownWritingToolbar.heading",
+          "when": "editorLangId == markdown",
+          "group": "navigation@7"
+        },
+        {
+          "command": "markdownWritingToolbar.bulletList",
+          "when": "editorLangId == markdown",
+          "group": "navigation@8"
+        },
+        {
+          "command": "markdownWritingToolbar.quote",
+          "when": "editorLangId == markdown",
+          "group": "navigation@9"
+        },
+        {
+          "command": "markdownWritingToolbar.codeBlock",
+          "when": "editorLangId == markdown",
+          "group": "navigation@10"
+        }
+      ]
+    }
+  }
+}
