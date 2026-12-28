@@ -37,7 +37,7 @@ favicon: /img/favicon.png
 
 # Avatar (頭像)
 avatar:
-  img: https://img.watech.top/blog/202402182209511.jpg
+  img: https://img.watech.top/blog/avatar.png
   effect: false
 
 # Disable all banner image
