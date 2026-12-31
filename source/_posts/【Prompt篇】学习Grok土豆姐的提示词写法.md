@@ -1,5 +1,5 @@
 ---
-title: 【Prompt篇】学习Grok土豆姐的提示词写法
+title: 【Prompt篇】土豆姐的提示词写法
 date: 2026-12-29 16:00:00
 updated: 2026-12-29 16:00:00
 cover: https://img.watech.top/blog/1229.png
